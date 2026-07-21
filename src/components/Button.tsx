@@ -8,6 +8,7 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
   fullWidth?: boolean
   href?: string
+  target?: string
 }
 
 export function Button({ 
@@ -16,6 +17,7 @@ export function Button({
   fullWidth = false, 
   className = '',
   href,
+  target,
   ...props 
 }: ButtonProps) {
   
@@ -35,6 +37,7 @@ export function Button({
     return (
       <motion.a
         href={href}
+        target={target}
         whileTap={{ scale: 0.98 }}
         className={combinedClassName}
         {...(props as any)}
